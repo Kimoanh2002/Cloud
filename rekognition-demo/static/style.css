@@ -1,0 +1,64 @@
+/* --- reset nhỏ để tránh overlay kỳ quái từ extension --- */
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: "Arial", sans-serif;
+  text-align: center;
+  margin: 50px;
+  background-color: #f9f9f9;
+  position: relative;
+}
+
+/* Đảm bảo không có phần tử nào phủ lên form vô ý */
+#upload-form {
+  position: relative;
+  z-index: 10;
+  pointer-events: auto;
+}
+
+h1 { color: #2b5797; }
+form { margin-top: 20px; }
+
+input[type=file] {
+  /* Ẩn input thật, dùng label thay thế */
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.file-btn {
+  display: inline-block;
+  background-color: #2b5797;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 5px;
+  cursor: pointer;
+  margin: 10px;
+  user-select: none;
+}
+.file-btn:hover { background-color: #1e3e73; }
+
+.file-name {
+  display: inline-block;
+  margin-left: 8px;
+  color: #333;
+}
+
+button {
+  background-color: #2b5797;
+  color: white;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  margin-left: 8px;
+}
+button:hover { background-color: #1e3e73; }
+
+.result { margin-top: 40px; }
+table { margin: 0 auto; border-collapse: collapse; }
+th, td { border: 1px solid #ccc; padding: 8px 12px; }
+
+/* Tùy chọn: thêm favicon để hết 404 (không bắt buộc) */
